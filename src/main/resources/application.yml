@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: rabbitmq-sender
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    #不分配端口,默认使用8080
+
+    #生产者交换机Confirm机制
+    publisher-confirm-type: correlated #开启交换机Confirm机制,指定回调模式,推荐用correlated
+
+    #生产者队列Return机制
+    publisher-returns: true #开启队列Return机制(消息无法路由到队列时返回给生产者)
+    template:
+      mandatory: true #强制开启Return回调(配合publisher-returns:true,确保无法路由的消息被返回)
+
+  #Redis配置(用于幂等性排重)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ''    #本地Redis无密码，生产环境需配置
+      database: 0     #选择第0个数据库
+      timeout: 3000ms #连接超时时间
+server:
+  port: 8081
